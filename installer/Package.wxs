@@ -1,0 +1,29 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="MyAgent"
+           Manufacturer="MyCompany"
+           Version="1.0.0.0"
+           UpgradeCode="3f632094-c710-4e6a-bf2d-864781f842c5"
+           Scope="perMachine">
+
+    <!-- Yangi versiya o'rnatilganda eskisini avtomatik olib tashlaydi -->
+    <MajorUpgrade DowngradeErrorMessage="Yangiroq versiya allaqachon o'rnatilgan." />
+
+    <!-- Fayllarni bitta ichki .cab ga joylash -->
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Qayerga o'rnatiladi: C:\Program Files\MyAgent -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="MyAgent" />
+    </StandardDirectory>
+
+    <!-- O'rnatiladigan "xususiyat" -->
+    <Feature Id="Main">
+      <ComponentGroupRef Id="AppFiles" />
+    </Feature>
+
+    <!-- publish/ papkasidagi HAMMA faylni avtomatik yig'ib oladi -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="..\publish\**" />
+    </ComponentGroup>
+  </Package>
+</Wix>
